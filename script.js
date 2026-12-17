@@ -15,9 +15,9 @@ const CONFIG = {
     duration: 0,             // hoe lang het vuurwerk duurt in ms (0 = oneindig)
 
     // De explosie
-    particlesMin: 7000,        // minimaal aantal deeltjes per explosie
-    particlesMax: 31000,       // maximaal aantal deeltjes per explosie
-    particleSize: 1.6,       // grootte van een deeltje in pixels
+    particlesMin: 700,        // minimaal aantal deeltjes per explosie
+    particlesMax: 3100,       // maximaal aantal deeltjes per explosie
+    particleSize: 10.6,       // grootte van een deeltje in pixels
     explosionPower: 4.5,     // hoe ver de deeltjes uitwaaieren
     particleLife: 1,         // levensduur: hoger = langer zichtbaar (0.5 tot 2)
     gravity: 0.05,           // hoe snel de vonken vallen
