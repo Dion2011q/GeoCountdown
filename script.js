@@ -8,15 +8,15 @@ const CONFIG = {
     enabled: true,           // false = geen vuurwerk
 
     // Hoeveel vuurwerk
-    launchDelayMin: 1,     // ms tussen raketten (minimaal)
-    launchDelayMax: 10,    // ms tussen raketten (maximaal): lager = drukker
+    launchDelayMin: 200,     // ms tussen raketten (minimaal)
+    launchDelayMax: 700,    // ms tussen raketten (maximaal): lager = drukker
     doubleLaunchChance: 0.4, // kans (0 tot 1) dat er twee raketten tegelijk gaan
-    maxRockets: 30,           // maximaal aantal raketten tegelijk in de lucht
+    maxRockets: 20,           // maximaal aantal raketten tegelijk in de lucht
     duration: 0,             // hoe lang het vuurwerk duurt in ms (0 = oneindig)
 
     // De explosie
-    particlesMin: 70,        // minimaal aantal deeltjes per explosie
-    particlesMax: 310,       // maximaal aantal deeltjes per explosie
+    particlesMin: 7000,        // minimaal aantal deeltjes per explosie
+    particlesMax: 31000,       // maximaal aantal deeltjes per explosie
     particleSize: 1.6,       // grootte van een deeltje in pixels
     explosionPower: 4.5,     // hoe ver de deeltjes uitwaaieren
     particleLife: 1,         // levensduur: hoger = langer zichtbaar (0.5 tot 2)
