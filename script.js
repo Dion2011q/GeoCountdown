@@ -1,55 +1,38 @@
-function updateCountdown() {
-  const targetDate = new Date('2027-01-01T00:00:00');
-  const now = new Date();
-  const diff = targetDate - now;
+const START = new Date('2026-12-01T00:00:00'); // beginpunt voor de voortgangsbalk
+const TARGET = new Date('2027-01-01T00:00:00');
 
-  const countdownEl = document.getElementById("countdown");
-  if (!countdownEl) return;
+const el = {
+  box: document.getElementById('countdown'),
+  d: document.getElementById('d'),
+  h: document.getElementById('h'),
+  m: document.getElementById('m'),
+  s: document.getElementById('s'),
+  bar: document.getElementById('bar'),
+};
+
+const pad = n => String(n).padStart(2, '0');
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = TARGET - now;
 
   if (diff <= 0) {
-    countdownEl.innerText = "Gelukkig Nieuwjaar! 🎆";
+    el.box.classList.add('done');
+    el.box.textContent = 'Gelukkig Nieuwjaar! 🎆';
+    el.bar.style.width = '100%';
+    clearInterval(timer);
     return;
   }
 
-  const seconds = Math.floor(diff / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-  const days = Math.floor(hours / 24);
-  const months = Math.floor(days / 30.44); // ruwe maandschatting
+  const total = Math.floor(diff / 1000);
+  el.d.textContent = Math.floor(total / 86400);
+  el.h.textContent = pad(Math.floor(total / 3600) % 24);
+  el.m.textContent = pad(Math.floor(total / 60) % 60);
+  el.s.textContent = pad(total % 60);
 
-  const remainingDays = Math.floor(days - months * 30.44);
-  const remainingHours = hours % 24;
-  const remainingMinutes = minutes % 60;
-  const remainingSeconds = seconds % 60;
-
-  let parts = [];
-
-  if (months > 0)
-    parts.push(
-      `<span class="unit"><span class="number">${months}</span> maand${months !== 1 ? 'en' : ''}</span>`
-    );
-
-  if (days > 0 || months > 0)
-    parts.push(
-      `<span class="unit"><span class="number">${remainingDays}</span> dag${remainingDays !== 1 ? 'en' : ''}</span>`
-    );
-
-  if (hours > 0 || days > 0 || months > 0)
-    parts.push(
-      `<span class="unit"><span class="number">${remainingHours}</span> uur</span>`
-    );
-
-  if (minutes > 0 || hours > 0 || days > 0 || months > 0)
-    parts.push(
-      `<span class="unit"><span class="number">${remainingMinutes}</span> min</span>`
-    );
-
-  parts.push(
-    `<span class="unit"><span class="number">${remainingSeconds}</span> sec</span>`
-  );
-
-  countdownEl.innerHTML = parts.join(' ');
+  const progress = (now - START) / (TARGET - START);
+  el.bar.style.width = Math.min(100, Math.max(0, progress * 100)) + '%';
 }
 
 updateCountdown();
-setInterval(updateCountdown, 1000);
+const timer = setInterval(updateCountdown, 1000);
