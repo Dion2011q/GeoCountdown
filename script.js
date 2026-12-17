@@ -17,7 +17,7 @@ const CONFIG = {
     // De explosie
     particlesMin: 700,        // minimaal aantal deeltjes per explosie
     particlesMax: 3100,       // maximaal aantal deeltjes per explosie
-    particleSize: 10.6,       // grootte van een deeltje in pixels
+    particleSize: 100.6,       // grootte van een deeltje in pixels
     explosionPower: 4.5,     // hoe ver de deeltjes uitwaaieren
     particleLife: 1,         // levensduur: hoger = langer zichtbaar (0.5 tot 2)
     gravity: 0.05,           // hoe snel de vonken vallen
