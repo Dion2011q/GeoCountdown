@@ -5,7 +5,7 @@ const CONFIG = {
   doneMessage: 'Gelukkig Nieuwjaar!',
 
   fireworks: {
-    enabled: false,           // false = geen vuurwerk
+    enabled: true,           // false = geen vuurwerk
 
     // Hoeveel vuurwerk
     launchDelayMin: 200,     // ms tussen raketten (minimaal)
