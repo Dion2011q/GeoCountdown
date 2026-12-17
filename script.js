@@ -1,9 +1,9 @@
 /* ============ INSTELLINGEN (per countdown aanpassen) ============ */
 const CONFIG = {
   target: '2027-01-01T00:00:00',   // moment waarop de countdown afloopt
-  start:  '2026-12-01T00:00:00',   // beginpunt van de voortgangsbalk
+  start:  '2026-12-01T00:00:00',   // beginpunt van de balk
   doneMessage: 'Gelukkig Nieuwjaar! 🎆',
-  fireworks: true,                 // true = vuurwerk bij afloop, false = geen vuurwerk
+  fireworks: true,                 // false = geen vuurwerk
 };
 /* Tip: zet ?test achter de url (bv. index.html?test) om de eindstand
    en het vuurwerk meteen te bekijken. */
@@ -12,6 +12,7 @@ const CONFIG = {
 const TARGET = new Date(CONFIG.target);
 const START = new Date(CONFIG.start);
 const TEST = new URLSearchParams(location.search).has('test');
+let timer; // vooraf declareren, anders crasht finish() bij een directe aanroep
 
 const el = {
   box: document.getElementById('countdown'),
@@ -24,7 +25,10 @@ const el = {
 
 const pad = n => String(n).padStart(2, '0');
 
+let finished = false;
 function finish() {
+  if (finished) return;   // voorkomt dat het vuurwerk dubbel start
+  finished = true;
   clearInterval(timer);
   el.box.classList.add('done');
   el.box.textContent = CONFIG.doneMessage;
@@ -135,4 +139,4 @@ function startFireworks() {
 }
 
 updateCountdown();
-const timer = setInterval(updateCountdown, 1000);
+timer = setInterval(updateCountdown, 1000);
