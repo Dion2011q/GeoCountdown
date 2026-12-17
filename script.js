@@ -11,7 +11,7 @@ const CONFIG = {
     launchDelayMin: 200,     // ms tussen raketten (minimaal)
     launchDelayMax: 700,    // ms tussen raketten (maximaal): lager = drukker
     doubleLaunchChance: 0.4, // kans (0 tot 1) dat er twee raketten tegelijk gaan
-    maxRockets: 5,           // maximaal aantal raketten tegelijk in de lucht
+    maxRockets: 500,           // maximaal aantal raketten tegelijk in de lucht
     duration: 0,             // hoe lang het vuurwerk duurt in ms (0 = oneindig)
 
     // De explosie
@@ -20,7 +20,7 @@ const CONFIG = {
     particleSize: 1.6,       // grootte van een deeltje in pixels
     explosionPower: 4.5,     // hoe ver de deeltjes uitwaaieren
     particleLife: 0.75,         // levensduur: hoger = langer zichtbaar (0.5 tot 2)
-    gravity: 0.05,           // hoe snel de vonken vallen
+    gravity: 0.03,           // hoe snel de vonken vallen
 
     // Uiterlijk
     trail: 0.22,             // lichtspoor: laag (0.05) = lange sporen, hoog (0.5) = kort
