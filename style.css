@@ -152,3 +152,7 @@ h1 {
   z-index: 0;
 }
 main { z-index: 1; }
+
+/* Na afloop: koptekst en ondertitel weg, alleen de eindboodschap blijft */
+body.finished h1,
+body.finished .page-title { display: none; }
