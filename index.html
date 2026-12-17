@@ -2,37 +2,47 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Nieuwjaars Countdown</title>
 
-  <!-- stylesheets + scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet"> <!-- de font -->
   <script src="script.js" defer></script>
 
-  <!-- favicon -->
   <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
   <link rel="manifest" href="img/favicon/site.webmanifest">
 
-  <!-- Social media preview (Open Graph) -->
-    <meta property="og:title" content="Nieuwjaars Countdown">
-    <meta property="og:description" content="Tel af naar de jaarswisseling op 31 december 2026.">
-    <meta property="og:image" content="https://geocountdown.pages.dev/img/logo.webp">
-    <meta property="og:url" content="https://geocountdown.pages.dev/">
-    <meta property="og:type" content="website">
+  <meta property="og:title" content="Nieuwjaars Countdown">
+  <meta property="og:description" content="Tel af naar de jaarswisseling op 31 december 2026.">
+  <meta property="og:image" content="https://geocountdown.pages.dev/img/logo.webp">
+  <meta property="og:url" content="https://geocountdown.pages.dev/">
+  <meta property="og:type" content="website">
 
-    <meta name="theme-color" content="#0F131F">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#0F131F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
+  <div class="sky" aria-hidden="true"></div>
+
   <main>
     <img src="/img/IMG_4145.jpeg" alt="Nieuwjaarslogo" id="img-logo">
-    <h1>Countdown tot de jaarwisseling van 2026 naar 2027</h1>
-    <h2>31 december 2026 - 00:00</h2>
-    <div id="countdown">Laden...</div>
+
+    <h1>Nog even, dan is het 2027</h1>
+    <p class="page-title">De jaarwisseling begint om middernacht, op 31 december 2026</p>
+
+    <div id="countdown" role="timer" aria-label="Tijd tot de jaarwisseling">
+      <div class="unit"><span class="number" id="d">--</span><span class="label">dagen</span></div>
+      <div class="unit"><span class="number" id="h">--</span><span class="label">uren</span></div>
+      <div class="unit"><span class="number" id="m">--</span><span class="label">minuten</span></div>
+      <div class="unit"><span class="number" id="s">--</span><span class="label">seconden</span></div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
   </main>
 </body>
 </html>
