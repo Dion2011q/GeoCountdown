@@ -8,8 +8,8 @@ const CONFIG = {
     enabled: true,           // false = geen vuurwerk
 
     // Hoeveel vuurwerk
-    launchDelayMin: 100,     // ms tussen raketten (minimaal)
-    launchDelayMax: 500,    // ms tussen raketten (maximaal): lager = drukker
+    launchDelayMin: 200,     // ms tussen raketten (minimaal)
+    launchDelayMax: 700,    // ms tussen raketten (maximaal): lager = drukker
     doubleLaunchChance: 0.4, // kans (0 tot 1) dat er twee raketten tegelijk gaan
     maxRockets: 10,           // maximaal aantal raketten tegelijk in de lucht
     duration: 0,             // hoe lang het vuurwerk duurt in ms (0 = oneindig)
