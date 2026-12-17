@@ -2,16 +2,40 @@
 const CONFIG = {
   target: '2027-01-01T00:00:00',   // moment waarop de countdown afloopt
   start:  '2026-12-01T00:00:00',   // beginpunt van de voortgangsbalk
-  doneMessage: 'Gelukkig Nieuwjaar!',
-  fireworks: true,                 // false = geen vuurwerk
+  doneMessage: 'Gelukkig Nieuwjaar! 🎆',
+
+  fireworks: {
+    enabled: true,           // false = geen vuurwerk
+
+    // Hoeveel vuurwerk
+    launchDelayMin: 350,     // ms tussen raketten (minimaal)
+    launchDelayMax: 1000,    // ms tussen raketten (maximaal): lager = drukker
+    doubleLaunchChance: 0.4, // kans (0 tot 1) dat er twee raketten tegelijk gaan
+    maxRockets: 8,           // maximaal aantal raketten tegelijk in de lucht
+    duration: 0,             // hoe lang het vuurwerk duurt in ms (0 = oneindig)
+
+    // De explosie
+    particlesMin: 7000,        // minimaal aantal deeltjes per explosie
+    particlesMax: 11000,       // maximaal aantal deeltjes per explosie
+    particleSize: 1.6,       // grootte van een deeltje in pixels
+    explosionPower: 4.5,     // hoe ver de deeltjes uitwaaieren
+    particleLife: 1,         // levensduur: hoger = langer zichtbaar (0.5 tot 2)
+    gravity: 0.05,           // hoe snel de vonken vallen
+
+    // Uiterlijk
+    trail: 0.22,             // lichtspoor: laag (0.05) = lange sporen, hoog (0.5) = kort
+    explodeHeightMin: 0.15,  // hoogste punt van explosie (0 = bovenkant scherm)
+    explodeHeightMax: 0.50,  // laagste punt van explosie (1 = onderkant scherm)
+    colors: [45, 35, 200, 330, 10, 160], // tinten (0 tot 360): goud, blauw, roze, rood, groen
+  },
 };
-/* zet ?test achter de url om de eindstand en het vuurwerk meteen te bekijken. */
+/* zet ?test achter de url om de eindstand en het vuurwerk te bekijken. */
 /* ================================================================ */
 
 const TARGET = new Date(CONFIG.target);
 const START = new Date(CONFIG.start);
 const TEST = new URLSearchParams(location.search).has('test');
-let timer;
+let timer; // vooraf declareren, anders crasht finish() bij een directe aanroep
 
 const el = {
   box: document.getElementById('countdown'),
@@ -26,14 +50,14 @@ const pad = n => String(n).padStart(2, '0');
 
 let finished = false;
 function finish() {
-  if (finished) return;
+  if (finished) return;   // voorkomt dat het vuurwerk dubbel start
   finished = true;
   clearInterval(timer);
-  document.body.classList.add('finished');
+  document.body.classList.add('finished'); // verbergt de koptekst en ondertitel
   el.box.classList.add('done');
   el.box.textContent = CONFIG.doneMessage;
   el.bar.style.width = '100%';
-  if (CONFIG.fireworks) startFireworks();
+  if (CONFIG.fireworks.enabled) startFireworks(CONFIG.fireworks);
 }
 
 function updateCountdown() {
@@ -53,7 +77,7 @@ function updateCountdown() {
 }
 
 /* ------------------------- Vuurwerk ------------------------- */
-function startFireworks() {
+function startFireworks(fw) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const canvas = document.createElement('canvas');
@@ -71,47 +95,53 @@ function startFireworks() {
   resize();
   window.addEventListener('resize', resize);
 
-  const COLORS = [45, 35, 200, 330, 10, 160];
+  const rand = (a, b) => a + Math.random() * (b - a);
   const rockets = [];
   const sparks = [];
 
   function launch() {
+    if (rockets.length >= fw.maxRockets) return;
     rockets.push({
-      x: W * (0.15 + Math.random() * 0.7),
+      x: W * rand(0.15, 0.85),
       y: H,
       vy: -(H * 0.011 + Math.random() * H * 0.006),
       vx: (Math.random() - 0.5) * 1.2,
-      targetY: H * (0.15 + Math.random() * 0.35),
-      hue: COLORS[Math.floor(Math.random() * COLORS.length)],
+      targetY: H * rand(fw.explodeHeightMin, fw.explodeHeightMax),
+      hue: fw.colors[Math.floor(Math.random() * fw.colors.length)],
     });
   }
 
   function explode(r) {
-    const count = 70 + Math.floor(Math.random() * 40);
+    const count = Math.round(rand(fw.particlesMin, fw.particlesMax));
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const sp = Math.random() * 4.5 + 1;
+      const sp = Math.random() * fw.explosionPower + 1;
       sparks.push({
         x: r.x, y: r.y,
         vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-        life: 1, decay: 0.008 + Math.random() * 0.012,
+        life: 1,
+        decay: rand(0.008, 0.02) / fw.particleLife,
         hue: r.hue + (Math.random() - 0.5) * 20,
       });
     }
   }
 
-  let last = 0, nextLaunch = 0;
+  const startTime = performance.now();
+  let nextLaunch = 0;
+
   function frame(t) {
+    const stopping = fw.duration > 0 && t - startTime > fw.duration;
+
     // spoor: oude frame langzaam laten vervagen
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.fillStyle = `rgba(0,0,0,${fw.trail})`;
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
 
-    if (t > nextLaunch) {
+    if (!stopping && t > nextLaunch) {
       launch();
-      if (Math.random() < 0.4) launch();
-      nextLaunch = t + 350 + Math.random() * 650;
+      if (Math.random() < fw.doubleLaunchChance) launch();
+      nextLaunch = t + rand(fw.launchDelayMin, fw.launchDelayMax);
     }
 
     for (let i = rockets.length - 1; i >= 0; i--) {
@@ -125,13 +155,20 @@ function startFireworks() {
     for (let i = sparks.length - 1; i >= 0; i--) {
       const s = sparks[i];
       s.x += s.vx; s.y += s.vy;
-      s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.05; // zwaartekracht
+      s.vx *= 0.985; s.vy = s.vy * 0.985 + fw.gravity;
       s.life -= s.decay;
       if (s.life <= 0) { sparks.splice(i, 1); continue; }
-      ctx.fillStyle = `hsl(${s.hue} 100% ${55 + s.life * 25}% / ${s.life})`;
+      ctx.fillStyle = `hsl(${s.hue} 100% ${55 + s.life * 25}% / ${Math.min(1, s.life)})`;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, 1.6, 0, Math.PI * 2);
+      ctx.arc(s.x, s.y, fw.particleSize, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // Klaar? Canvas opruimen zodra alles is uitgedoofd
+    if (stopping && !rockets.length && !sparks.length) {
+      canvas.remove();
+      window.removeEventListener('resize', resize);
+      return;
     }
     requestAnimationFrame(frame);
   }
