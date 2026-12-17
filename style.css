@@ -1,12 +1,11 @@
 :root {
-  --green: #0F131F;      /* exact uit afbeelding */
-  --bg-gray: #F6F6F6;    /* exact uit afbeelding */
-  --text-gray: #757575;  /* exact uit afbeelding */
+  --green: #0F131F;
+  --bg-gray: #F6F6F6;
+  --text-gray: #757575;
   --white: #ffffff;
 }
 /* oude kleur 88B35A */
 
-/* Basis layout */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -37,7 +36,6 @@ main {
   text-align: center;
 }
 
-/* Pagina titel */
 .page-title {
   font-weight: 300;
   font-size: 1.75rem;
@@ -46,7 +44,6 @@ main {
   margin-bottom: 0.5rem;
 }
 
-/* Countdown blok */
 #countdown {
   font-size: 3rem;
   background: rgba(255, 255, 255, 0.15);
@@ -58,7 +55,6 @@ main {
   max-width: 90vw;
 }
 
-/* Tijdunits */
 .unit {
   display: inline-flex;
   flex-direction: column;
@@ -73,7 +69,6 @@ main {
   color: var(--bg-gray);
 }
 
-/* CTA knop */
 .cta {
   display: flex;
   align-items: center;
@@ -99,7 +94,6 @@ main {
   transform: translateY(-2px);
 }
 
-/* Mini rond icoon in knop */
 .cta .cta-icon {
   display: inline-flex;
   align-items: center;
@@ -113,7 +107,6 @@ main {
   font-size: 1rem;
 }
 
-/* Logo */
 #img-logo {
   width: 50vw;
   max-width: 600px;
@@ -123,7 +116,6 @@ main {
   border-radius: 12px;
 }
 
-/* Headings */
 h1 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
@@ -155,7 +147,6 @@ h2 {
   }
 }
 
-/* Mobiel (tot 720px) */
 @media (max-width:720px){
   #img-logo {
     width: 70vw;
@@ -172,7 +163,6 @@ h2 {
   h2 { font-size: 1rem; }
 }
 
-/* Kleine telefoons (tot 480px) */
 @media (max-width:480px){
   body {
     padding: 1.25rem;
@@ -209,10 +199,9 @@ h2 {
   }
 }
 
-/* 📺 Landscape mode fix (horizontale telefoons) */
 @media screen and (max-height: 480px) and (orientation: landscape) {
   html, body {
-    overflow: hidden; /* voorkomt scrollen */
+    overflow: hidden;
   }
 
   body {
