@@ -16,7 +16,7 @@ const CONFIG = {
 
     // De explosie
     particlesMin: 70,        // minimaal aantal deeltjes per explosie
-    particlesMax: 110,       // maximaal aantal deeltjes per explosie
+    particlesMax: 310,       // maximaal aantal deeltjes per explosie
     particleSize: 1.6,       // grootte van een deeltje in pixels
     explosionPower: 4.5,     // hoe ver de deeltjes uitwaaieren
     particleLife: 1,         // levensduur: hoger = langer zichtbaar (0.5 tot 2)
@@ -24,7 +24,7 @@ const CONFIG = {
 
     // Uiterlijk
     trail: 0.22,             // lichtspoor: laag (0.05) = lange sporen, hoog (0.5) = kort
-    explodeHeightMin: 0.15,  // hoogste punt van explosie (0 = bovenkant scherm)
+    explodeHeightMin: 0.05,  // hoogste punt van explosie (0 = bovenkant scherm)
     explodeHeightMax: 0.50,  // laagste punt van explosie (1 = onderkant scherm)
     colors: [45, 35, 200, 330, 10, 160], // tinten (0 tot 360): goud, blauw, roze, rood, groen
   },
